@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Камерный театр | Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container-1"> 
+        <!-- Шапка и меню -->
+        <header id="header_container">
+            <div class="logo" onclick="location.href='index_1.html';">Камерный Театр</div>
+            <nav class="nav-menu">
+                <a href="afisha.html" class="menu-item">Афиша</a>
+                <a href="spektakli.html" class="menu-item">Спектакли</a>
+                <a href="about.html" class="menu-item">О театре</a>
+                <a href="#" class="menu-item">Контакты</a>
+            </nav>
+        </header>
+
+        <!-- Главный контент -->
+        <main>
+        <!-- Слайдер / Промо-блок -->
+<section id="slider_container">
+    <div class="css-slider">
+        <div class="slide slide-1">
+            <div class="slider-content">
+                <!-- Ссылка установлена прямо на название спектакля -->
+                <h1><a href="show-item.html" class="slide-title-link">Егор, ты где?</a></h1>
+                <p>Премьера сезона. Ближайший показ 25 мая.</p>
+                <a href="buy.html" class="btn">Купить билет</a>
+            </div>
+        </div>
+        <div class="slide slide-2">
+            <div class="slider-content">
+                <h1>Кот в сапогах и другие</h1>
+                <p>Классика в камерной атмосфере. Показ 28 мая.</p>
+                <a href="#" class="btn">Купить билет</a>
+            </div>
+        </div>
+        <div class="slide slide-3">
+            <div class="slider-content">
+                <h1>Дом Бернарды Альбы</h1>
+                <p>Спектакль по одноимённой пьесе Федерико Гарсиа Лорки. Показ 1 июня.</p>
+                <a href="#" class="btn">Купить билет</a>
+            </div>
+        </div>
+        <div class="slide slide-4">
+            <div class="slider-content">
+                <h1>Так и будет</h1>
+                <p>Это постановка по одноимённой пьесе Константина Симонова. Действие происходит осенью 1944 года. Ближайший показ 5 июня.</p>
+                <a href="#" class="btn">Купить билет</a>
+            </div>
+        </div>
+        <div class="slide slide-5">
+            <div class="slider-content">
+                <h1>Сказки братьев Гримм</h1>
+                <p>В спектакле много вокальных и танцевальных номеров. Показ 10 июня.</p>
+                <a href="#" class="btn">Купить билет</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+            <!-- Блок новостей / Афиши -->
+            <section id="news_container">
+                <h2>Последние новости</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <h3><a href="news-item.html" class="show-title-link">Открытие новой сцены</a></h3>
+                        <p>Уже в этом месяце мы ждем вас в обновленном малом зале.</p>
+                    </article>
+                    <article class="news-card">
+                        <h3>Творческий вечер</h3>
+                        <p>Встреча с главным режиссером театра пройдет в эту пятницу.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+ <!-- Блок с картой и формой -->
+ <section id="feedback_map_container" style="padding: 40px 20px; background-color: #f9f9f9;">
+    <div class="feedback-grid" style="display: flex; gap: 30px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+        
+        <div class="map-wrapper" style="flex: 1; min-width: 300px; height: 400px;">
+            <iframe id="map_453097955" frameborder="0" width="100%" height="100%" style="position:relative; border:0; border-radius: 8px;" src="https://makemap.2gis.ru/widget?data=eJw1j8FugzAQRP9le0WRjQO2uVVUiVpFUZIe2qbKAYUtsWQwMqZqivj3LqD6stbMzvh5AOdL9Fhu0dUYvMEOss8Bwr1FyGCDReg9QgStdy36MPtkm2Ann734Y7fPFdu9n6p9rtnH97F_fTpVIedsN83tI4VL7K7etMG4hkIkXJ11nq4PLFb8Kybl97kp8Qcyzv7PGEG1QN3nJxeigzNNmBsI3DRFmIGFXOlYp0JEiV7xeJ3y5EJ5U06FSo6XCOqiPbjOLAwD2CJAtiwLLXmqU5nIdQR2sqc6wbRME6aEVIkgPudqKlPUSn9x1r7dEO15VoPvcfwDUIFksA" sandbox="allow-modals allow-forms allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation"></iframe>
+
+
+        </div>
+        
+
+  <!-- Контейнер формы -->
+<div class="form-wrapper" style="flex: 1; min-width: 300px; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); position: relative;">
+    <h2 style="margin-top: 0; margin-bottom: 20px; font-size: 24px;">Обратная связь</h2>
+    
+<!-- Форма обратной связи -->
+<div class="form-wrapper" style="flex: 1; min-width: 300px; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); position: relative;">
+    <h2 style="margin-top: 0; margin-bottom: 20px; font-size: 24px;">Обратная связь</h2>
+    
+    <!-- При отправке страница обновляется, а в URL дописывается #modal-success -->
+    <form action="#modal-success" method="GET" style="display: flex; flex-direction: column; gap: 15px;">
+        <div>
+            <label for="user-name" style="display: block; margin-bottom: 5px; font-weight: bold;">Ваше имя</label>
+            <input type="text" id="user-name" name="name" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+        <div>
+            <label for="user-email" style="display: block; margin-bottom: 5px; font-weight: bold;">E-mail</label>
+            <input type="email" id="user-email" name="email" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+        <div>
+            <label for="user-message" style="display: block; margin-bottom: 5px; font-weight: bold;">Сообщение</label>
+            <textarea id="user-message" name="message" rows="4" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+        </div>
+        <button type="submit" style="background-color: #333; color: #fff; padding: 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 16px; transition: background 0.3s;">Отправить</button>
+    </form>
+</div>
+
+<!-- Само модальное окно (изначально скрыто) -->
+<div id="modal-success" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); align-items: center; justify-content: center; z-index: 9999;">
+    <div class="modal-content" style="background: #fff; padding: 30px; border-radius: 8px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.3); max-width: 350px; width: 100%;">
+        <h3 style="margin-top: 0; color: #333;">Успешно!</h3>
+        <p style="color: #666; margin-bottom: 20px;">Сообщение отправлено.</p>
+        <!-- Кнопка «ОК» просто убирает хэш из адресной строки, закрывая окно без перезагрузки -->
+        <a href="#" class="modal-btn" style="display: inline-block; background: #333; color: #fff; padding: 10px 30px; border-radius: 4px; text-decoration: none; font-weight: bold;">ОК</a>
+    </div>
+</div>
+
+
+    </div>
+</section>
+        <!-- Подвал сайта -->
+        <footer id="footer_container">
+    <div class="footer-top">
+        <!-- Блок с логотипом -->
+        <div class="footer-col logo-col">
+            <div class="footer-logo">КАМЕРНЫЙ ТЕАТР</div>
+            <p class="sub-logo">Муниципальное автономное учреждение культуры «Камерный театр»</p>
+        </div>
+
+        <!-- Колонки меню (для примера две, как на картинке) -->
+        <div class="footer-col">
+            <h4>Спектакли</h4>
+            <a href="#">Взрослые</a>
+            <a href="#">Семейные</a>
+            <a href="#">Детские</a>
+            <a href="#">Архив</a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Театр</h4>
+            <a href="#">Афиша</a>
+            <a href="#">О театре</a>
+            <a href="#">Контакты</a>
+        </div>
+
+        <!-- Блок контактов -->
+        <div class="footer-col contacts-col">
+            <h4>Свяжитесь с нами</h4>
+            <span class="label">АДРЕС</span>
+            <p>162602, Вологодская область, Череповец, Советский пр-т, д. 35Б</p>
+            
+            <span class="label">ТЕЛЕФОНЫ</span>
+            <p>8 (8202) 51-89-99 — касса<br>8 (8202) 51-91-22 — приемная</p>
+            
+            <span class="label">EMAIL</span>
+            <p><a href="mailto:kam-theater@mail.ru">kam-theater@mail.ru</a></p>
+        </div>
+    </div>
+
+    <!-- Нижняя плашка -->
+    <div class="footer-bottom">
+        <span class="copyright">© 2019 МАУК «Камерный театр»</span>
+        <a href="#" class="policy">Политика обработки персональных данных</a>
+        <a href="#" class="sitemap">Карта сайта</a>
+    </div>
+</footer>
+
+    </div>
+</body>
+</html>

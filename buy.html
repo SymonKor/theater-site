@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Камерный театр | Выбор мест</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 1. СКРЫТЫЙ ПЕРЕКЛЮЧАТЕЛЬ ДЛЯ МОДАЛЬНОГО ОКНА -->
+    <input type="checkbox" id="modal-toggle" class="modal-checkbox">
+
+    <div id="container-1"> 
+        <!-- Шапка и меню -->
+        <header id="header_container">
+            <div class="logo" onclick="location.href='index_1.html';">Камерный Театр</div>
+            <nav class="nav-menu">
+                <a href="afisha.html" class="menu-item">Афиша</a>
+                <a href="spektakli.html" class="menu-item">Спектакли</a>
+                <a href="about.html" class="menu-item">О театре</a>
+                <a href="#" class="menu-item">Контакты</a>
+            </nav>
+        </header>
+
+        <!-- Главный контент: Переделанная схема зала и центрирование -->
+        <main class="booking-main">
+            <h1 class="page-title">Выбор мест на спектакль</h1>
+            
+            <div class="booking-container">
+                <!-- Сцена -->
+                <div class="theater-stage">СЦЕНА</div>
+
+                <!-- Схема кресел квадратиками (12 мест: 3 ряда по 4 кресла) -->
+                <div class="seating-plan">
+                    <!-- Ряд 1 -->
+                    <div class="seat" onclick="this.classList.toggle('selected')">1</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">2</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">3</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">4</div>
+                    <!-- Ряд 2 -->
+                    <div class="seat" onclick="this.classList.toggle('selected')">5</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">6</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">7</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">8</div>
+                    <!-- Ряд 3 -->
+                    <div class="seat" onclick="this.classList.toggle('selected')">9</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">10</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">11</div>
+                    <div class="seat" onclick="this.classList.toggle('selected')">12</div>
+                </div>
+
+                <!-- Кнопка оформления билета -->
+                <div class="booking-summary">
+                    <label for="modal-toggle" class="btn btn-checkout btn-buy">Оформить билет</label>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
+        <div class="modal-overlay">
+            <div class="modal-window">
+                <!-- Крестик закрытия окна -->
+                <label for="modal-toggle" class="modal-close">&times;</label>
+                
+                <h2>Оформление заказа</h2>
+                <p class="modal-subtitle">Введите ваши данные и платежную информацию</p>
+                
+                <!-- Перенаправление на главную страницу навешено на событие формы -->
+               
+                <form class="payment-form" action="success.html" method="GET">
+                    <div class="form-group">
+                        <label for="user-email">Электронная почта (Email)</label>
+                        <input type="email" id="user-email" required placeholder="example@mail.ru">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Номер карты</label>
+                        <input type="text" id="card-number" required placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    
+                    <div class="form-row-3">
+                        <div class="form-group">
+                            <label for="card-month">Месяц</label>
+                            <input type="text" id="card-month" required placeholder="05" maxlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-year">Год</label>
+                            <input type="text" id="card-year" required placeholder="28" maxlength="2">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvc">Пин-код / CVC</label>
+                            <input type="password" id="card-cvc" required placeholder="***" maxlength="3">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-submit-payment">Оплатить билет</button>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- Подвал сайта -->
+        <footer id="footer_container">
+            <div class="footer-top">
+                <div class="footer-col logo-col">
+                    <div class="footer-logo">КАМЕРНЫЙ ТЕАТР</div>
+                    <p class="sub-logo">Муниципальное автономное учреждение культуры «Камерный театр»</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Спектакли</h4>
+                    <a href="#">Взрослые</a>
+                    <a href="#">Семейные</a>
+                    <a href="#">Детские</a>
+                    <a href="#">Архив</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Театр</h4>
+                    <a href="#">Афиша</a>
+                    <a href="#">О театре</a>
+                    <a href="#">Контакты</a>
+                </div>
+                <div class="footer-col contacts-col">
+                    <h4>Свяжитесь с нами</h4>
+                    <span class="label">АДРЕС</span>
+                    <p>162602, Вологодская область, Череповец, Советский пр-т, д. 35Б</p>
+                    <span class="label">ТЕЛЕФОНЫ</span>
+                    <p>8 (8202) 51-89-99 — касса<br>8 (8202) 51-91-22 — приемная</p>
+                    <span class="label">EMAIL</span>
+                    <p><a href="mailto:kam-theater@mail.ru">kam-theater@mail.ru</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="copyright">© 2019 МАУК «Камерный театр»</span>
+                <a href="#" class="policy">Политика обработки персональных данных</a>
+                <a href="#" class="sitemap">Карта сайта</a>
+            </div>
+        </footer>
+    </div>
+
+
+</body>
+</html>

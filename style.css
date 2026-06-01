@@ -1,0 +1,1121 @@
+/* Общие стили для всего сайта */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #FDFBF7; /* Мягкий кремовый цвет */
+    color: #2C2C2C; /* Глубокий графитовый */
+    font-family: 'Georgia', serif; /* Театральный, классический шрифт */
+    line-height: 1.6;
+}
+
+/* Главный контейнер */
+#container-1 {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Шапка сайта */
+#header_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+    border-bottom: 1px solid #E0DCD3;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8B0000; 
+    cursor: pointer;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: #2C2C2C;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.menu-item:hover {
+    color: #8B0000; 
+}
+
+/* Слайдер / Баннер */
+#slider_container {
+    position: relative;
+    width: 100%;
+    height: 750px;
+    overflow: hidden;
+    margin-bottom: 50px;
+    background-color: #1A1A1A;
+}
+
+.css-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Общие стили для каждого слайда */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center top; /* Держит лица актеров в кадре */
+    background-repeat: no-repeat;
+    opacity: 0; /* Изначально скрываем слайд вместе с его текстом */
+    display: flex;
+    align-items: center; /* Центрирует текст по вертикали */
+    justify-content: center; /* Центрирует текст по горизонтали */
+    animation: cssSliderAnimation 25s infinite ease-in-out;
+}
+
+/* Затемняющий фильтр, чтобы белый текст читался на любой фотографии */
+.slide::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+    z-index: 1;
+}
+/* Задаем фоновые картинки для каждого слайда */
+.slide-1 { background-image: url('images//egor.jpg'); }
+.slide-2 { background-image: url('images//cat.jpeg'); }
+.slide-3 { background-image: url('images//house.jpg'); }
+.slide-4 { background-image: url('images//take.jpg'); }
+.slide-5 { background-image: url('images//grime.jpg'); }
+
+/* Очередь запуска слайдов (каждые 5 секунд) */
+.slide-1 { animation-delay: 0s; }
+.slide-2 { animation-delay: 5s; }
+.slide-3 { animation-delay: 10s; }
+.slide-4 { animation-delay: 15s; }
+.slide-5 { animation-delay: 20s; }
+
+/* Анимация переключения (проявляет слайд вместе с внутренним текстом) */
+
+@keyframes cssSliderAnimation {
+    0% { opacity: 0; z-index: 1; }
+    4% { opacity: 1; z-index: 10; }   /* Когда слайд появляется, он поднимается над остальными */
+    20% { opacity: 1; z-index: 10; }  /* Пока слайд виден, по нему можно кликать */
+    24% { opacity: 0; z-index: 1; }   /* Когда слайд исчезает, он падает в самый низ */
+    100% { opacity: 0; z-index: 1; }
+}
+
+
+/* Контент с текстом внутри слайда */
+.slider-content {
+    position: relative;
+    z-index: 20; /* Должен быть выше, чем z-index: 10 у активного слайда */
+    max-width: 800px;
+    text-align: center;
+    color: #FFFFFF;
+    padding: 0 20px;
+}
+
+.slider-content h1 {
+    font-size: 46px;
+    margin: 0 0 15px 0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.slider-content p {
+    font-size: 18px;
+    margin: 0 0 30px 0;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+}
+/* Стили для заголовка-ссылки в слайдере */
+.slide-title-link {
+    color: #FFFFFF !important;  /* Принудительно делаем текст белым */
+    text-decoration: none !important; /* Полностью убираем подчеркивание */
+    cursor: pointer;            /* Гарантирует, что курсор изменится на указатель-пальчик */
+}
+
+/* Стили при наведении курсора на заголовок */
+.slide-title-link:hover {
+    color: #FFFFFF !important;  /* Цвет текста останется белым и не изменится */
+    text-decoration: none !important; /* Подчеркивание не появится при наведении */
+}
+
+/* Кнопка "Купить билет" */
+.btn {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: #8B0000;
+    color: #FFFFFF !important;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 2px solid #8B0000;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background-color: transparent;
+    border-color: #FFFFFF;
+}
+.btn-buy:hover {
+    color: #8B0000 !important;
+}
+/* Блок новостей */
+#news_container {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+}
+
+#news_container h2 {
+    font-size: 28px;
+    color: #8B0000;
+    border-bottom: 2px solid #8B0000;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.news-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border: 1px solid #E0DCD3;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.news-card h3 {
+    margin-top: 0;
+    color: #1A1A1A;
+}
+/* Стили для ссылки-заголовка в блоке новостей */
+.news-card h3 a {
+    color: #1A1A1A !important;        /* Делаем заголовок глубоким темным цветом */
+    text-decoration: none !important;  /* Полностью убираем подчеркивание */
+    transition: color 0.3s ease;       /* Плавный переход цвета при наведении */
+}
+
+/* Эффект при наведении курсора на заголовок новости */
+.news-card h3 a:hover {
+    color: #8B0000 !important;        /* Заголовок красиво подсветится бордовым */
+    text-decoration: none !important;  /* Подчеркивание не появится */
+}
+
+    .modal-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 9999;
+    }
+    /* Окно показывается, когда в URL появляется #modal-success */
+    .modal-overlay:target {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .modal-content {
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        max-width: 350px;
+        width: 100%;
+    }
+    .modal-btn {
+        display: inline-block;
+        margin-top: 20px;
+        background: #333;
+        color: #fff;
+        padding: 10px 30px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    #modal-success:target {
+        display: flex !important;
+    }
+
+/* Подвал (Футер) */
+#footer_container {
+    background-color: #141414; /* Очень темный, почти черный фон */
+    color: #999999;
+    font-family: 'Arial', sans-serif;
+    padding: 60px 40px 20px 40px;
+    font-size: 14px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #262626; /* Тонкая разделительная линия */
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.logo-col { max-width: 250px; }
+.contacts-col { max-width: 300px; }
+
+.footer-logo {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.sub-logo {
+    font-size: 12px;
+    color: #666666;
+    line-height: 1.4;
+}
+
+.footer-col h4 {
+    color: #FFFFFF;
+    margin: 0 0 10px 0;
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.footer-col a {
+    color: #999999;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover { color: #FFFFFF; }
+
+.contacts-col p { margin: 0; line-height: 1.4; }
+
+.label {
+    font-size: 10px;
+    color: #E65100; /* Оранжевый акцент для подзаголовков */
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* Стили нижней плашки */
+.footer-bottom {
+    display: flex;
+    justify-content: flex-start;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #666666;
+}
+
+.footer-bottom a {
+    color: #666666;
+    text-decoration: underline;
+}
+
+.footer-bottom a:hover { color: #999999; }
+
+/* --- СТИЛИ СТРАНИЦЫ АФИША --- */
+
+/* Контейнер страницы */
+.afisha-main {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto 80px auto;
+}
+
+/* Заголовок страницы */
+.page-title {
+    font-size: 36px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1A1A1A;
+    border-bottom: 2px solid #8B0000;
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+}
+
+/* Сетка карточек (адаптивная, автоматически переносит карточки) */
+.shows-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* Карточка отдельного спектакля */
+.show-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E0DCD3;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.show-card:hover {
+    transform: translateY(-5px); /* Легкое приподнимание при наведении */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Блок с картинкой внутри карточки */
+.show-image-block {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background-color: #1A1A1A;
+}
+
+.show-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Фото заполняет блок, не деформируясь */
+    object-position: center top;
+}
+
+/* Бейджик с датой поверх картинки */
+.show-date-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #8B0000;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.show-date-badge .day {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.show-date-badge .month {
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* Информационный блок под картинкой */
+.show-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Растягивает блок, чтобы кнопки были на одном уровне */
+}
+
+/* Время проведения */
+.show-time {
+    font-size: 13px;
+    color: #E65100; /* Контрастный цвет для акцента времени */
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+/* Название спектакля */
+.show-title {
+    font-size: 22px;
+    margin: 0 0 12px 0;
+    color: #1A1A1A;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+/* Описание */
+.show-desc {
+    font-size: 14px;
+    color: #666666;
+    margin: 0 0 25px 0;
+    line-height: 1.5;
+    flex-grow: 1; /* Толкает кнопку вниз */
+}
+
+/* Кнопка купить билет на карточке */
+.btn-buy {
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 0;
+}
+
+/* Подсветка активной страницы в меню */
+.menu-item.active {
+    color: #8B0000;
+    font-weight: bold;
+}
+
+/* --- СТИЛИ СТРАНИЦЫ СПЕКТАКЛИ --- */
+
+/* Контейнер страницы репертуара */
+.spektakli-main {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto 80px auto;
+}
+
+/* Сетка для галереи спектаклей */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+/* Карточка спектакля */
+.gallery-card {
+    background-color: transparent; /* Полностью чистый фон без рамок */
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+/* Рамка-обертка для картинки, чтобы контролировать увеличение */
+.gallery-img-wrapper {
+    width: 100%;
+    height: 450px; /* Высокая вертикальная обложка, как театральная афиша */
+    overflow: hidden;
+    margin-bottom: 15px;
+    border: 1px solid #E0DCD3;
+}
+
+/* Сама картинка */
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 0.5s ease; /* Плавность эффекта увеличения */
+}
+
+/* Эффект приближения картинки при наведении */
+.gallery-card:hover .gallery-img {
+    transform: scale(1.05); /* Увеличение на 5% */
+}
+
+/* Название спектакля под картинкой */
+.gallery-title {
+    font-size: 20px;
+    color: #1A1A1A;
+    margin: 5px 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center; /* Центрируем названия для аккуратности */
+    transition: color 0.3s ease;
+}
+
+/* Смена цвета текста названия при наведении на карточку */
+.gallery-card:hover .gallery-title {
+    color: #8B0000;
+}
+
+/* --- СТИЛИ СТРАНИЦЫ "О ТЕАТРЕ" --- */
+
+/* Контейнер страницы */
+.about-main {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto 80px auto;
+}
+
+/* Лид-абзац (крупный вступительный текст) */
+.about-lead {
+    font-size: 22px;
+    line-height: 1.6;
+    color: #8B0000; /* Бордовый акцент */
+    margin-bottom: 50px;
+    font-style: italic;
+    max-width: 900px;
+}
+
+/* Двухколоночная сетка для статьи */
+.about-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Текст шире, сайдбар с датами уже */
+    gap: 60px;
+    align-items: start;
+}
+
+/* Стили текстовых блоков */
+.text-block {
+    margin-bottom: 40px;
+}
+
+.text-block h2 {
+    font-size: 26px;
+    text-transform: uppercase;
+    color: #1A1A1A;
+    letter-spacing: 0.5px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #E0DCD3;
+    padding-bottom: 8px;
+}
+
+.text-block p {
+    font-size: 16px;
+    color: #333333;
+    margin-bottom: 18px;
+    text-align: justify; /* Ровные края текста как в книге */
+    text-indent: 20px; /* Красная строка */
+}
+
+/* Правая колонка с фактами */
+.about-sidebar-col {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background-color: #F5F2EB; /* Чуть более темный кремовый фон для контраста */
+    padding: 30px;
+    border-left: 3px solid #8B0000;
+}
+
+/* Карточка отдельного факта */
+.fact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Исторический год / Цифра */
+.fact-year {
+    font-size: 36px;
+    font-weight: bold;
+    color: #8B0000;
+    font-family: 'Georgia', serif;
+}
+
+/* Описание к дате */
+.fact-desc {
+    font-size: 14px;
+    color: #555555;
+    margin: 0;
+    line-height: 1.4;
+}
+
+
+
+/* --- СТИЛИ СТРАНИЦЫ КОНКРЕТНОГО СПЕКТАКЛЯ --- */
+
+.show-page-main {
+    width: 85%;
+    max-width: 1200px;
+    margin: 20px auto 80px auto;
+}
+
+/* Навигационная цепочка (хлебные крошки) */
+.breadcrumbs {
+    font-size: 14px;
+    color: #888888;
+    margin-bottom: 30px;
+}
+
+.breadcrumbs a {
+    color: #888888;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.breadcrumbs a:hover {
+    color: #8B0000;
+}
+
+/* Сетка страницы */
+.show-detail-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr; /* Левая часть чуть уже, правая шире */
+    gap: 50px;
+    align-items: start;
+}
+
+/* Блок с афишей */
+.show-detail-media {
+    width: 100%;
+    border: 1px solid #E0DCD3;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.detail-main-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Правая информационная колонка */
+.show-detail-info {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Возрастной ценз */
+.detail-age-rating {
+    align-self: flex-start;
+    border: 1px solid #8B0000;
+    color: #8B0000;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Заголовок спектакля */
+.detail-title {
+    font-size: 38px;
+    text-transform: uppercase;
+    color: #1A1A1A;
+    margin: 0 0 5px 0;
+    letter-spacing: 0.5px;
+}
+
+/* Жанр */
+.detail-genre {
+    font-size: 16px;
+    font-style: italic;
+    color: #666666;
+    margin-bottom: 30px;
+}
+
+/* Блок покупки и даты */
+.purchase-box {
+    background-color: #F5F2EB;
+    border-left: 4px solid #8B0000;
+    padding: 25px;
+    margin-bottom: 40px;
+}
+
+.purchase-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.meta-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    border-bottom: 1px dashed #D1CFC7;
+    padding-bottom: 4px;
+}
+
+.meta-label {
+    color: #666666;
+}
+
+.meta-value {
+    font-weight: bold;
+    color: #1A1A1A;
+}
+
+.btn-detail-buy {
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Текстовые описания и списки команды */
+.detail-description h2, 
+.detail-team h2 {
+    font-size: 20px;
+    text-transform: uppercase;
+    color: #1A1A1A;
+    border-bottom: 1px solid #E0DCD3;
+    padding-bottom: 8px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.detail-description p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+.detail-team {
+    margin-top: 20px;
+}
+
+.detail-team ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.detail-team li {
+    font-size: 15px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+
+
+/* --- СТИЛИ СТРАНИЦЫ КОНКРЕТНОЙ НОВОСТИ --- */
+
+.news-page-main {
+    width: 85%;
+    max-width: 800px; /* Сужаем контент для удобного чтения длинного текста */
+    margin: 20px auto 80px auto;
+}
+
+/* Обертка статьи */
+.news-article-wrapper {
+    background-color: transparent;
+}
+
+/* Шапка статьи */
+.article-header {
+    margin-bottom: 25px;
+}
+
+.article-date {
+    font-size: 14px;
+    color: #8B0000; /* Бордовый акцент для даты */
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.article-title {
+    font-size: 34px;
+    line-height: 1.3;
+    color: #1A1A1A;
+    margin: 10px 0 0 0;
+    font-family: 'Georgia', serif;
+}
+
+/* Блок с главным изображением */
+.article-media {
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    margin-bottom: 35px;
+    border: 1px solid #E0DCD3;
+}
+
+.article-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Основной текстовый контент */
+.article-content {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #2C2C2C;
+}
+
+/* Выделенный вводный абзац */
+.article-content .lead-text {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #1A1A1A;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.article-content p {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* Подзаголовки внутри новости */
+.article-content h2 {
+    font-size: 22px;
+    color: #1A1A1A;
+    margin-top: 35px;
+    margin-bottom: 15px;
+    font-family: 'Georgia', serif;
+    border-left: 3px solid #8B0000;
+    padding-left: 15px;
+}
+
+/* Ссылки внутри текста */
+.article-content a {
+    color: #8B0000;
+    text-decoration: underline;
+}
+
+.article-content a:hover {
+    color: #A30000;
+}
+
+/* Нижняя часть статьи (кнопка назад) */
+.article-footer {
+    margin-top: 50px;
+    border-top: 1px solid #E0DCD3;
+    padding-top: 30px;
+}
+
+.btn-back {
+    background-color: transparent;
+    color: #1A1A1A !important;
+    border: 1px solid #1A1A1A;
+}
+
+.btn-back:hover {
+    background-color: #1A1A1A;
+    color: #FFFFFF !important;
+}
+/* --- СТИЛИ СХЕМЫ ЗАЛА И ОПЛАТЫ --- */
+
+/* Переключатель модального окна скрыт */
+.modal-checkbox {
+    display: none;
+}
+
+/* Контейнер контента по центру */
+.booking-main {
+    width: 85%;
+    max-width: 1200px;
+    margin: 40px auto 80px auto;
+    box-sizing: border-box;
+}
+
+.page-title {
+    font-size: 36px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1A1A1A;
+    border-bottom: 2px solid #8B0000;
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+}
+
+/* Контейнер макета зала строго по центру */
+.booking-container {
+    max-width: 450px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1px solid #E0DCD3;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    box-sizing: border-box;
+}
+
+/* Сцена театра */
+.theater-stage {
+    width: 100%;
+    margin-bottom: 40px;
+    background-color: #2C2C2C;
+    color: #FFFFFF;
+    padding: 10px 0;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-align: center;
+    border-bottom-left-radius: 50% 15px;
+    border-bottom-right-radius: 50% 15px;
+}
+
+/* Сетка кресел квадратиками: 4 в ряд */
+.seating-plan {
+    display: grid;
+    grid-template-columns: repeat(4, 55px);
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+/* Квадратные места с номерами */
+.seat {
+    width: 55px;
+    height: 55px;
+    background-color: #EFEBE4;
+    border: 1px solid #C4C0B7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #2C2C2C;
+    cursor: pointer;
+    user-select: none;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.seat:hover {
+    background-color: #D6D1C4;
+    border-color: #8B0000;
+}
+
+/* Подсветка выбранного квадрата */
+.seat.selected {
+    background-color: #8B0000;
+    color: #FFFFFF;
+    border-color: #8B0000;
+}
+
+/* Кнопка Оформить */
+.booking-summary {
+    border-top: 1px solid #E0DCD3;
+    padding-top: 25px;
+}
+
+.btn-checkout {
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+/* Модальное окно (Высокая контрастность текста) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); /* Затемненный фон вокруг окна */
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Показ окна при нажатии на лейбл-чекбокс */
+.modal-checkbox:checked ~ #container-1 .modal-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Контрастное белое окно по центру */
+.modal-window {
+    background-color: #FFFFFF; 
+    border: 1px solid #C4C0B7;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+    color: #1A1A1A; /* Глубокий черный цвет для всего текста формы */
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 32px;
+    cursor: pointer;
+    color: #1A1A1A;
+    user-select: none;
+}
+
+.modal-window h2 {
+    margin: 0 0 5px 0;
+    font-size: 24px;
+    text-transform: uppercase;
+    color: #8B0000;
+}
+
+.modal-subtitle {
+    font-size: 14px;
+    color: #444444; /* Сделали более читаемым подзаголовок */
+    margin-bottom: 25px;
+}
+
+/* Поля формы */
+.payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 12px;
+    width: 100%; /* Ограничивает ряд шириной модального окна */
+    box-sizing: border-box; /* Учитывает внутренние отступы */
+}
+
+.form-row-3 .form-group input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box; /* Важно, чтобы рамки не раздували ширину */
+}
+
+
+.form-group label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #1A1A1A; /* Контрастный черный текст названий полей */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 2px solid #C4C0B7;
+    background-color: #FDFBF7;
+    font-size: 15px;
+    color: #1A1A1A;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #8B0000;
+}
+
+.btn-submit-payment {
+    width: 100%;
+    margin-top: 15px;
+    cursor: pointer;
+    padding: 14px 0;
+}
+
+

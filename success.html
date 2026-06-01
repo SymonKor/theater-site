@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оплата успешна | Камерный театр</title>      
+    <meta http-equiv="refresh" content="15;url=index_1.html">    
+</head>
+<body>
+
+    <div class="success-box">
+        <h1>Оплата прошла успешно!</h1>
+        <p>Электронный билет и чек об оплате успешно отправлены на указанную вами почту. Ждем вас на спектакле!</p>
+        
+        <a href="index_1.html" class="btn-home">Вернуться на главную сейчас</a>
+        
+        <span class="timer-notice">Автоматический переход на главную произойдет через 15 секунд...</span>
+    </div>
+
+</body>
+</html>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FDFBF7;
+            color: #2C2C2C;
+            font-family: 'Georgia', serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        .success-box {
+            background: #FFFFFF;
+            border: 1px solid #E0DCD3;
+            padding: 50px;
+            max-width: 500px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        h1 {
+            color: #8B0000;
+            font-size: 28px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .btn-home {
+            display: inline-block;
+            background-color: #8B0000;
+            color: #FFFFFF;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 12px 30px;
+            border: 2px solid #8B0000;
+            transition: all 0.3s ease;
+        }
+        .btn-home:hover {
+            background-color: transparent;
+            color: #8B0000;
+        }
+        .timer-notice {
+            display: block;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888888;
+        }
+    </style>
